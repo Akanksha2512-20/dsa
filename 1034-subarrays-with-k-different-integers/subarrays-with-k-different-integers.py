@@ -1,18 +1,21 @@
 class Solution:
-    def subarraysWithKDistinct(self, nums: List[int], k: int) -> int:
-        def atmostk(k):
+    def subarraysWithKDistinct(self, nums: list[int], k: int) -> int:
+        def at_most(k):
             freq = {}
-            count = 0
             left = 0
+            result = 0
+
             for right in range(len(nums)):
-                freq[nums[right]] = freq.get(nums[right],0)+1
+                val = nums[right]
+                freq[val] = freq.get(val, 0) + 1
+
                 while len(freq) > k:
-                    freq[nums[left]]-=1
-                    if freq[nums[left]]==0:
+                    freq[nums[left]] -= 1
+                    if freq[nums[left]] == 0:
                         del freq[nums[left]]
-                    left+=1
-                count+= right-left+1    
-            return count
-                
-        return atmostk(k)-atmostk(k-1)
-        
+                    left += 1
+
+                result += right - left + 1
+            return result
+
+        return at_most(k) - at_most(k - 1)
